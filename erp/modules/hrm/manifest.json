@@ -1,0 +1,14 @@
+{
+  "id": "hrm",
+  "name": "HRM",
+  "icon": "users",
+  "route": "#hrm",
+  "allowed_roles": ["Superadmin", "HRM"],
+  "menu": [
+    { "label": "Data Karyawan", "route": "#hrm/employees" },
+    { "label": "Data Expert", "route": "#hrm/experts" },
+    { "label": "Pengajuan Cuti", "route": "#hrm/leaves" },
+    { "label": "Absensi", "route": "#hrm/attendance" },
+    { "label": "Payroll", "route": "#hrm/payroll" }
+  ]
+}

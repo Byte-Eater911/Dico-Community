@@ -1,0 +1,136 @@
+/* DICO ERP - HRM Payroll (semua kelas berawalan "hp-") */
+.hp,.hp-modal-backdrop{--hp-navy:#0b1a3a;--hp-blue:#2f8fff;--hp-line:#e6ebf2;--hp-muted:#6b7280;--hp-text:#1c2434;--hp-danger:#e9475a;--hp-bg:#f6f8fb}
+.hp{max-width:1280px;margin:0 auto;display:flex;flex-direction:column;gap:18px;color:var(--hp-text)}
+.hp *,.hp *::before,.hp *::after,.hp-modal-backdrop *{box-sizing:border-box}
+.hp-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.hp-title{font-size:24px;font-weight:700;margin:0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.hp-sub{margin:4px 0 0;color:var(--hp-muted);font-size:14px}
+.hp-head-actions{display:flex;gap:8px;flex-wrap:wrap}
+.hp-back{display:inline-flex;align-items:center;gap:6px;background:none;border:none;color:var(--hp-blue);font-weight:600;font-size:14px;cursor:pointer;padding:0;align-self:flex-start}
+.hp-back:hover{text-decoration:underline}
+
+.hp-btn{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:8px;border:1px solid var(--hp-line);background:#fff;color:var(--hp-text);font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:background .15s,border-color .15s;white-space:nowrap}
+.hp-btn:hover{background:var(--hp-bg);border-color:#d3dbe7}
+.hp-btn:disabled{opacity:.6;cursor:not-allowed}
+.hp-btn:focus-visible,.hp-icon-btn:focus-visible,.hp-back:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(47,143,255,.25)}
+.hp-btn-primary{background:var(--hp-blue);border-color:var(--hp-blue);color:#fff}
+.hp-btn-primary:hover{background:#1c6fee;border-color:#1c6fee}
+.hp-btn-danger{background:var(--hp-danger);border-color:var(--hp-danger);color:#fff}
+.hp-btn-danger:hover{background:#d23246;border-color:#d23246}
+.hp-btn-danger-ghost{color:var(--hp-danger)}
+.hp-btn-sm{height:32px;padding:0 12px;font-size:13px}
+.hp-icon-btn{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;border:1px solid transparent;background:none;color:var(--hp-muted);cursor:pointer}
+.hp-icon-btn:hover{background:var(--hp-bg);color:var(--hp-text);border-color:var(--hp-line)}
+
+.hp-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.hp-stat{background:#fff;border:1px solid var(--hp-line);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:4px}
+.hp-stat-label{font-size:13px;color:var(--hp-muted)}
+.hp-stat-value{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.hp-stat-hint{font-size:12px;color:var(--hp-muted)}
+
+.hp-card{background:#fff;border:1px solid var(--hp-line);border-radius:12px;overflow:hidden}
+.hp-table-wrap{overflow-x:auto}
+.hp-table{width:100%;border-collapse:collapse;font-size:14px}
+.hp-table th{text-align:left;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.03em;color:var(--hp-muted);background:var(--hp-bg);padding:11px 14px;white-space:nowrap}
+.hp-table td{padding:12px 14px;border-top:1px solid var(--hp-line);vertical-align:top}
+.hp-table tfoot td{font-weight:700;background:var(--hp-bg)}
+.hp-num{text-align:right!important;white-space:nowrap;font-variant-numeric:tabular-nums}
+.hp-actions{text-align:right;white-space:nowrap}
+.hp-row-link{cursor:pointer}
+.hp-row-link:hover td{background:#fafbfd}
+.hp-muted{color:var(--hp-muted);font-size:13px}
+.hp-note{margin-top:4px;font-size:12px;color:#8a5a00;background:#fff7e6;border-radius:4px;padding:2px 6px;display:inline-block}
+.hp-empty{padding:36px 20px;text-align:center;color:var(--hp-muted);margin:0}
+
+.hp-badge{display:inline-flex;align-items:center;height:22px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;line-height:1}
+.hp-badge-draft{background:#eef1f6;color:#4b5563}
+.hp-badge-final{background:#e7f0ff;color:#1c5fd1}
+.hp-badge-paid{background:#e3f7ee;color:#0f7a4f}
+
+.hp-alert{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:10px;font-size:14px;line-height:1.5;border:1px solid}
+.hp-alert svg{flex:none;margin-top:2px}
+.hp-alert-info{background:#f0f6ff;border-color:#d4e5ff;color:#1e3a6b}
+.hp-alert-success{background:#ecfaf3;border-color:#c5eed9;color:#0f5c3c}
+.hp-alert-warn{background:#fff8eb;border-color:#fde3b0;color:#7a4b00}
+.hp-alert-error{background:#fdeeee;border-color:#f7caca;color:#9b1c1c;margin:16px}
+
+.hp-modal-backdrop{position:fixed;inset:0;background:rgba(11,26,58,.45);display:flex;align-items:center;justify-content:center;padding:20px;z-index:1000}
+.hp-modal{background:#fff;border-radius:14px;width:100%;max-width:480px;max-height:calc(100vh - 40px);display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(0,0,0,.2);color:var(--hp-text,#1c2434)}
+.hp-modal-head{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid #e6ebf2}
+.hp-modal-head h2{margin:0;font-size:17px}
+.hp-modal-body{padding:18px 20px;overflow-y:auto;display:flex;flex-direction:column;gap:4px}
+.hp-modal-foot{display:flex;justify-content:flex-end;gap:8px;padding:14px 20px;border-top:1px solid #e6ebf2}
+.hp-modal-backdrop .hp-btn{font-family:inherit}
+.hp-field{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;margin-top:8px}
+.hp-field input,.hp-field select{height:40px;border:1px solid #d3dbe7;border-radius:8px;padding:0 12px;font:inherit;font-weight:400;font-size:14px;color:inherit;background:#fff}
+.hp-field input:focus,.hp-field select:focus{outline:none;border-color:#2f8fff;box-shadow:0 0 0 3px rgba(47,143,255,.15)}
+.hp-grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hp-field-error,.hp-form-error{color:#d23246;font-size:12px;margin:2px 0 0;min-height:0}
+.hp-form-error:empty,.hp-field-error:empty{display:none}
+.hp-help{font-size:13px;color:#6b7280;line-height:1.5;margin:10px 0 0}
+.hp-kv{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:6px 0;color:#6b7280}
+.hp-kv strong{color:#1c2434;font-variant-numeric:tabular-nums}
+.hp-kv-total{border-top:1px dashed #d3dbe7;margin-top:10px;padding-top:12px;font-size:15px}
+.hp-kv-total strong{font-size:17px}
+.hp-neg{color:#d23246!important}
+.hp-confirm p{margin:0 0 8px;line-height:1.5;font-size:14px}
+
+@media (max-width:640px){
+  .hp-grid2{grid-template-columns:1fr}
+  .hp-head-actions{width:100%}
+  .hp-head-actions .hp-btn{flex:1;justify-content:center}
+}
+
+/* ---------- Payroll: rincian otomatis di modal ---------- */
+.hp-section{margin:12px 0 2px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#6b7280}
+.hp-section:first-child{margin-top:0}
+.hp-kv em{font-style:normal}
+
+/* ---------- Absensi (kelas "ha-") ---------- */
+.ha-tabs{display:inline-flex;background:#eef1f6;border-radius:10px;padding:4px;gap:2px}
+.ha-tab{border:none;background:none;height:34px;padding:0 16px;border-radius:8px;font:inherit;font-size:14px;font-weight:600;color:#4b5563;cursor:pointer}
+.ha-tab.is-active{background:#fff;color:var(--hp-text);box-shadow:0 1px 3px rgba(16,24,40,.1)}
+.ha-tab:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(47,143,255,.25)}
+.ha-toolbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.ha-datenav{display:flex;align-items:center;gap:6px}
+.ha-date,.ha-month{height:38px;border:1px solid #d3dbe7;border-radius:8px;padding:0 10px;font:inherit;font-size:14px;color:inherit;background:#fff}
+.ha-date:focus,.ha-month:focus,.ha-note:focus{outline:none;border-color:#2f8fff;box-shadow:0 0 0 3px rgba(47,143,255,.15)}
+.ha-daylabel{font-size:15px}
+.ha-monthlabel{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600}
+.ha-rules{display:flex;gap:8px;flex-wrap:wrap}
+.ha-chip{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;background:#eef1f6;color:#4b5563}
+.ha-table td{vertical-align:middle}
+.ha-segs{display:inline-flex;border:1px solid #d3dbe7;border-radius:8px;overflow:hidden;background:#fff}
+.ha-seg{border:none;border-right:1px solid #d3dbe7;background:#fff;height:34px;padding:0 12px;font:inherit;font-size:13px;font-weight:600;color:#4b5563;cursor:pointer;white-space:nowrap}
+.ha-seg:last-child{border-right:none}
+.ha-seg:hover:not(:disabled){background:#f6f8fb}
+.ha-seg:focus-visible{outline:none;box-shadow:inset 0 0 0 2px #2f8fff}
+.ha-seg:disabled{cursor:not-allowed;opacity:.65}
+.ha-seg.is-on.ha-s-hadir{background:#e3f7ee;color:#0f7a4f}
+.ha-seg.is-on.ha-s-late{background:#fff3dc;color:#8a5a00}
+.ha-seg.is-on.ha-s-absent{background:#fdeaea;color:#b42335}
+.ha-chip.ha-s-late{background:#fff3dc;color:#8a5a00}
+.ha-chip.ha-s-absent{background:#fdeaea;color:#b42335}
+.ha-chip.ha-s-ot{background:#e7f0ff;color:#1c5fd1}
+.ha-hint{font-size:12px;color:#9aa3b2;margin-top:4px}
+.ha-center{text-align:center!important}
+.ha-check{display:inline-flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;user-select:none}
+.ha-check input{width:16px;height:16px;accent-color:#2f8fff;cursor:pointer}
+.ha-check input:disabled{cursor:not-allowed}
+.ha-note{width:100%;min-width:160px;height:34px;border:1px solid #d3dbe7;border-radius:8px;padding:0 10px;font:inherit;font-size:13px;color:inherit;background:#fff}
+.ha-note:disabled{background:#f6f8fb}
+.ha-leave{display:inline-block;margin-top:4px;font-size:12px;font-weight:600;border-radius:4px;padding:2px 6px;background:#eef1f6;color:#4b5563}
+.ha-leave-izin{background:#fdeaea;color:#b42335}
+.ha-dirty td{background:#fffbea}
+.ha-dirty td:first-child{box-shadow:inset 3px 0 0 #f5b400}
+.ha-savebar{display:flex;align-items:center;gap:12px;padding:12px 14px;border-top:1px solid var(--hp-line);background:#fafbfd;position:sticky;bottom:0}
+.ha-dirty-info{margin-left:auto;font-size:13px;color:#6b7280}
+.ha-t-late{color:#8a5a00;font-weight:700}
+.ha-t-absent{color:#b42335;font-weight:700}
+.ha-t-ot{color:#1c5fd1;font-weight:700}
+.ha-link{color:#2f8fff;font-weight:600}
+.ha-p{margin:0;font-size:14px;line-height:1.5}
+@media (max-width:640px){
+  .ha-savebar{flex-wrap:wrap}
+  .ha-dirty-info{margin-left:0;width:100%}
+}
