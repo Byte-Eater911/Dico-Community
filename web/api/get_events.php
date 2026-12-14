@@ -39,7 +39,11 @@ while ($row = mysqli_fetch_assoc($result)) {
 
     if (!empty($row['gambar_url'])) {
         $filename = basename($row['gambar_url']);
+ HEAD
         $poster = 'assets/uploads/events/' . $filename;
+
+        $poster = '../assets/uploads/events/' . $filename;
+ 1e7a021 (fix mobile layout & event poster)
     } else {
         $poster = 'assets/images/poster-workshop.png';
     }

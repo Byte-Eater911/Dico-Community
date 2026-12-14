@@ -209,6 +209,7 @@
     box.appendChild(hi);
     box.appendChild(profileLink);
     box.appendChild(out);
+    box.classList.add('navbar__actions--logged-in');
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", renderNavbar);

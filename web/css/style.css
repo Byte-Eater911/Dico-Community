@@ -5447,7 +5447,15 @@ html { scroll-behavior: smooth; }
   .auth__brand { padding: 32px 28px; }
   .auth__points, .auth__lead { display: none; }
   .auth__headline br { display: none; }
-  .auth__headline { margin-bottom: 0; font-size: 1.8rem; }
+  .auth__headline {
+    margin-bottom: 0;
+    max-width: 100%;
+    font-size: clamp(1.2rem, 5.5vw, 1.8rem);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+  .auth__brand, .auth__panel, .auth { min-width: 0; }
   .auth__panel { padding: 30px 26px; }
 }
 @media (max-width: 640px) {
@@ -5674,8 +5682,29 @@ html { scroll-behavior: smooth; }
   }
   .navbar__nav.is-open { display: flex; }
   .navbar__link { width: 100%; padding: 10px 0; border-bottom: none; }
-  .navbar__login { display: none; }
-  .navbar__toggle { display: block; }
+  .navbar__actions { max-width: calc(100vw - 150px); gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+  .navbar__actions > * { min-width: 0; }
+  .navbar__user { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .navbar__login { display: inline-flex; align-items: center; white-space: nowrap; }
+  .navbar__toggle { display: block; flex-shrink: 0; }
+  .navbar__inner { min-width: 0; }
+  html, body { max-width: 100%; overflow-x: clip; }
+  .hero--carousel, .hero--carousel .container, .hero--carousel .hero__inner,
+  .hero--carousel .hero__media, .hero--carousel .hero__slider { min-width: 0; max-width: 100%; }
+}
+
+@media (max-width: 480px) {
+  .navbar__inner { gap: 10px; }
+  .navbar__logo { min-width: 0; flex: 1 1 auto; }
+  .navbar__logo-tagline { white-space: nowrap; }
+  .navbar__actions { max-width: 150px; font-size: 0.8rem; }
+  .navbar__actions .navbar__btn-profile,
+  .navbar__actions .navbar__btn-logout { padding: 7px 9px; }
+  .navbar__user { flex-basis: 100%; text-align: right; }
+  .navbar__actions:has(.navbar__user) { gap: 5px; }
+  .navbar__actions--logged-in { max-width: 180px; }
+  .hero--carousel .hero__inner { grid-template-columns: minmax(0, 1fr); }
+  .hero--carousel .hero__media { overflow: hidden; }
 }
 
 /* Judul hero yang panjang (mis. "Mengenal Lebih Dekat") */
