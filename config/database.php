@@ -5,6 +5,7 @@
 // Error detail di-log ke error_log, tidak bikin server crash.
 
 mysqli_report(MYSQLI_REPORT_OFF);
+date_default_timezone_set('Asia/Jakarta');
 
 $host = "sql304.infinityfree.com";
 $user = "if0_43651562";
@@ -21,6 +22,7 @@ function dico_try_connect($host, $user, $pass, $db, $port) {
     $c = @mysqli_connect($host, $user, $pass, $db, (int)$port);
     if ($c) {
         @mysqli_set_charset($c, "utf8mb4");
+        @mysqli_query($c, "SET time_zone = '+07:00'");
         if (!@mysqli_ping($c)) {
             @mysqli_close($c);
             return null;

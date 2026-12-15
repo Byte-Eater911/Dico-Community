@@ -42,7 +42,7 @@ function buildReg($row) {
         'jenis'     => $row['jenis_pendaftar'] ?? '',
         'amount'    => $amount,
         'status'    => mapStatus($row['status_pembayaran'], $amount, !empty($row['payment_proof'])),
-        'payment'   => !empty($row['payment_proof']) ? ['fileName' => basename($row['payment_proof']), 'uploadedAt' => $row['created_at']] : null,
+        'payment'   => !empty($row['payment_proof']) ? ['fileName' => basename($row['payment_proof']), 'uploadedAt' => $row['payment_uploaded_at'] ?? $row['created_at']] : null,
         'createdAt' => $row['created_at'],
     ];
 }
@@ -195,7 +195,7 @@ if ($action === 'upload') {
     }
 
     $proof = 'uploads/payment-proofs/' . $name;
-    $stmt = mysqli_prepare($koneksi, "UPDATE event_registrations SET status_pembayaran = 'menunggu', payment_proof = ? WHERE id = ? AND customer_id = ?");
+    $stmt = mysqli_prepare($koneksi, "UPDATE event_registrations SET status_pembayaran = 'menunggu', payment_proof = ?, payment_uploaded_at = NOW() WHERE id = ? AND customer_id = ?");
     mysqli_stmt_bind_param($stmt, 'sii', $proof, $id, $customerId);
 
     if (!mysqli_stmt_execute($stmt)) {
